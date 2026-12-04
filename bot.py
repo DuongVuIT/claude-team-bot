@@ -36,7 +36,7 @@ def load_env():
 load_env()
 TOKEN = os.environ["BOT_TOKEN"]
 REPORT_HOUR = int(os.environ.get("REPORT_HOUR", "8"))
-AUTO_KICK = bool(os.environ.get("CLAUDE_SESSION_KEY", "").strip())  # có cookie claude.ai mới tự kick
+AUTO_KICK = False  # tắt tự kick lúc 00:00; bật lại: bool(os.environ.get("CLAUDE_SESSION_KEY", "").strip())
 e = html.escape
 
 
@@ -373,7 +373,7 @@ HELP = """<b>Cách dùng</b>
 • <b>👥 Danh sách</b> — bấm vào khách để 🔁 gia hạn, ✏️ sửa, 💸 hoàn tiền, 🗑 xóa
 • <b>➕ Thêm khách</b> — bot hỏi từng bước, có nút chọn sẵn
 • Gõ <b>tên hoặc email</b> bất kỳ để tìm khách nhanh
-• 🚪 Khách hết hạn tự bị kick khỏi team lúc 00:00 · /kick xem trước ai sẽ bị kick
+• /kick xem ai hết hạn cần kick (tự kick đang tắt)
 
 <b>Quy tắc</b>
 • Gói tháng 30 ngày, gói tuần 7 ngày
